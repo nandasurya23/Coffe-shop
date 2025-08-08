@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Resto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg p-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">📋 Order Makanan</h1>
+
+    <!-- Pilih dine in / take away -->
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Pilih Tipe</label>
+      <select id="orderType" class="border rounded p-2 w-full">
+        <option value="">-- Pilih --</option>
+        <option value="Dine In">Dine In</option>
+        <option value="Take Away">Take Away</option>
+      </select>
+    </div>
+
+    <!-- Pilih menu -->
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Pilih Menu</label>
+      <div id="menuList" class="grid grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- Opsi Pembayaran -->
+    <div class="mb-4 border-t pt-4">
+      <label class="block font-semibold mb-2">Metode Pembayaran</label>
+      <div class="space-y-2">
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment" value="cash" checked class="h-4 w-4 text-blue-600">
+          <span>Bayar di Kasir</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment" value="online" class="h-4 w-4 text-blue-600">
+          <span>Pembayaran Online</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Tombol bayar -->
+    <button id="payBtn" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition">
+      💳 Proses Pesanan
+    </button>
+
+    <!-- Modal Pembayaran Online -->
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-lg p-6 max-w-sm w-full">
+        <h3 class="text-lg font-bold mb-4">Pembayaran Online</h3>
+        <div class="mb-4">
+          <p class="text-gray-700">Total Pembayaran: <span id="paymentAmount" class="font-bold">Rp 0</span></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button class="payment-method bg-gray-100 p-3 rounded border">
+            <img src="https://via.placeholder.com/80x40?text=GOPAY" alt="Gopay" class="mx-auto">
+          </button>
+          <button class="payment-method bg-gray-100 p-3 rounded border">
+            <img src="https://via.placeholder.com/80x40?text=OVO" alt="OVO" class="mx-auto">
+          </button>
+          <button class="payment-method bg-gray-100 p-3 rounded border">
+            <img src="https://via.placeholder.com/80x40?text=DANA" alt="DANA" class="mx-auto">
+          </button>
+          <button class="payment-method bg-gray-100 p-3 rounded border">
+            <img src="https://via.placeholder.com/80x40?text=BCA" alt="Bank Transfer" class="mx-auto">
+          </button>
+        </div>
+        <div class="flex space-x-2">
+          <button id="cancelPayment" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded">Batal</button>
+          <button id="confirmPayment" class="flex-1 bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Konfirmasi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
